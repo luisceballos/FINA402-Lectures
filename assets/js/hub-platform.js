@@ -11,6 +11,7 @@ SEED.push({id:'lec11',week:11,title:'Fixed Income: Credit Risk',topic:'Ratings, 
 SEED.push({id:'lec12',week:12,title:'Fixed Income: Bond Duration',topic:'Macaulay duration, modified duration and bank equity',file:'Lec12_FI_Duration.html',status:'closed',classLabel:'',notes:'',reviewPdf:'Review_Notes_Lec12.pdf',examplesPdf:'Practice/Lec12_Practice_5_Questions_and_Solutions.pdf',videoUrl:''});
 SEED.push({id:'lec13',week:13,title:'Options: Rights, Payoffs & Returns',topic:'Insurance, calls, puts and buyer / writer payoffs',file:'Lec13_Options.html',status:'closed',classLabel:'',notes:'',reviewPdf:'Review_Notes_Lec13.pdf',examplesPdf:'Practice/Lec13_Practice_5_Questions_and_Solutions.pdf',videoUrl:''});
 SEED.push({id:'lec14',week:14,title:'Options in Portfolios: Protection & Income',topic:'Combining Stocks and Options',file:'Lec14_Options_Portfolios.html?v=20261119-equations-v4',status:'closed',classLabel:'',notes:'',reviewPdf:'',examplesPdf:'',videoUrl:''});
+SEED.push({id:'lec15',week:15,title:'Option Premium Drivers',topic:'Intrinsic value, option premium drivers and quiz',file:'Lec15_Options_Time_Volatility.html?v=20261129-lec15',status:'closed',classLabel:'Asynchronous',notes:'',reviewPdf:'',examplesPdf:'',videoUrl:''});
 const hpStyle=document.createElement('style');hpStyle.textContent=`
 #ov-pin{z-index:600}#ov-instr{z-index:600}#ov-instr .modal{max-width:1100px;width:95vw}.hp-controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.hp-controls label{display:flex;align-items:center;gap:5px}.hp-table{border-collapse:collapse;width:100%;font-size:12px}.hp-table th,.hp-table td{padding:9px;text-align:left;border-bottom:1px solid #ddd}.hp-scroll{overflow:auto;max-height:430px}.hp-note{font-size:12px;color:#58677a;line-height:1.6}.hp-error{color:#a32929}.hp-live{color:#19764c}.hp-report{padding:16px;background:#f7f8fa;border-radius:10px;margin:12px 0}.hp-report select{padding:8px;max-width:100%}#hp-report-message{white-space:pre-wrap}.hp-btn{padding:8px 12px;border:1px solid #b8c1cc;border-radius:6px;background:white;cursor:pointer}.hp-btn:disabled{opacity:.5;cursor:default}
 `;document.head.append(hpStyle);
@@ -77,7 +78,7 @@ async function hpReport(id){
     if(!entries.size){msg.textContent='No session history found. Save lecture settings to create its first tracked session.';return;}
     let participants=[],results=[],claims=[],rows=[];const students=id==='lec04'?HP_LEGACY_ROSTER:roster.docs.map(d=>({id:d.id,...d.data()}));
     const draw=()=>{
-      const selected=entries.get(sel.value),section=document.getElementById('hp-section').value,graded=!!HP.PATHS[id]||id==='lec08'||id==='lec10'||id==='lec11'||id==='lec12'||id==='lec13'||id==='lec14';
+      const selected=entries.get(sel.value),section=document.getElementById('hp-section').value,graded=!!HP.PATHS[id]||id==='lec08'||id==='lec10'||id==='lec11'||id==='lec12'||id==='lec13'||id==='lec14'||id==='lec15';
       const people=new Map(students.map(s=>[id==='lec04'?s.name:s.id,{...s,id:id==='lec04'?s.name:s.id}]));
       [...participants,...results].forEach(r=>{if(!people.has(r.id))people.set(r.id,{id:r.id,name:r.name||r.id,section:r.section||''});});
       rows=[...people.values()].filter(s=>section==='all'||s.section===section).sort(HP.compareStudents).map(s=>{
