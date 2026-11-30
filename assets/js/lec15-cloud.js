@@ -2,7 +2,7 @@
 (async()=>{
 if(location.protocol==='file:')return;
 const P=window.LecturePlatform,ID='lec15',form=document.querySelector('#async-quiz');
-const gate=document.createElement('div');gate.style.cssText='position:fixed;inset:0;z-index:999;background:#f7f4f0;display:grid;place-items:center';gate.innerHTML='<div class="card"><h2>Lecture 15</h2><p id="join-status">Loading…</p><form id="join-form" hidden><label>Class password<input type="password" id="join-code" required></label><button class="btn btn-accent">Confirm name & join</button></form><a href="Lecture-hub.html">Return to Hub</a></div>';document.body.append(gate);
+const gate=document.createElement('div');gate.style.cssText='position:fixed;inset:0;z-index:999;background:#f7f4f0;display:grid;place-items:center';gate.innerHTML='<div class="card"><h2>Lecture 15</h2><p id="join-status">Loading…</p><form id="join-form" hidden><button class="btn btn-accent">Confirm name & join</button></form><a href="Lecture-hub.html">Return to Hub</a></div>';document.body.append(gate);
 const msg=t=>document.querySelector('#join-status').textContent=t;
 let student,session,policy,config,role='review';
 const open=()=>role==='student'&&policy?.hubStatus==='student'&&policy.hubSections?.[student.section]&&config?.sessionActive&&config.activeSections?.[student.section]&&session===config.sessionId;
@@ -35,6 +35,6 @@ try{
  for(const name of ['app','auth','firestore'])await load('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+name+'-compat.js');await P.ready();policy=await P.config(ID);
  if(entry.role==='instructor'&&P.teacher(firebase.auth().currentUser)){role='instructor';await enter();}
  else if(policy.hubStatus==='guest'){role='review';await enter();}
- else{student=entry.student;if(!student)throw Error('Choose your section and name in the Hub.');P.assertOpen(policy,student.section);msg(student.name+' · '+student.section+' — confirm this is your name.');document.querySelector('#join-form').hidden=false;document.querySelector('#join-form').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;try{await P.join(ID,student,document.querySelector('#join-code').value);role='student';await enter();}catch(err){msg(err.message);btn.disabled=false;}};}
+ else{student=entry.student;if(!student)throw Error('Choose your section and name in the Hub.');P.assertOpen(policy,student.section);msg(student.name+' · '+student.section+' — confirm this is your name.');document.querySelector('#join-form').hidden=false;document.querySelector('#join-form').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;try{await P.join(ID,student,'');role='student';await enter();}catch(err){msg(err.message);btn.disabled=false;}};}
 }catch(e){msg(e.message);}
 })();
